@@ -228,9 +228,7 @@ impl PingPongMatch {
         }
         // ITTF serve rotation: every 2 points, or every 1 point at 10-10+ deuce
         let total = s1 + s2;
-        if s1 >= 10 && s2 >= 10 {
-            self.server = if self.server == 1 { 2 } else { 1 };
-        } else if total.is_multiple_of(2) {
+        if (s1 >= 10 && s2 >= 10) || total.is_multiple_of(2) {
             self.server = if self.server == 1 { 2 } else { 1 };
         }
         self.phase = MatchPhase::Serving;
