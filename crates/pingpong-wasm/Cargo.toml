@@ -1,0 +1,13 @@
+[package]
+name = "pingpong-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "WebAssembly C-ABI bindings for pingpong-core"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pingpong-core = { path = "../pingpong-core" }

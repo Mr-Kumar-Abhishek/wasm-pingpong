@@ -1,0 +1,9 @@
+[package]
+name = "pingpong-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Zero-dependency no_std 60Hz 2-player table tennis physics & ITTF scoring engine"
+
+[dependencies]

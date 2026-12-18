@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>WASM Ping Pong — 2-Player Simultaneous Table Tennis (Rust + WASM)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🏓</span>
+      <div>
+        <h1>WASM Ping Pong</h1>
+        <p class="subtitle">2-Player Simultaneous Gamepad Table Tennis · Rust <code>no_std</code> + WASM</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="docs.html?doc=GDD">GDD</a>
+      <a href="docs.html?doc=SDLC">SDLC</a>
+      <a href="docs.html?doc=AGILE-SPRINTS">Agile Sprints</a>
+      <a href="docs.html?doc=COCOMO">COCOMO II</a>
+      <a href="https://github.com/Mr-Kumar-Abhishek/wasm-pingpong" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="scoreboard">
+      <div class="team p1">
+        <span class="dot p1"></span>
+        <span>P1 (Crimson)</span>
+        <strong id="scoreP1">0</strong>
+      </div>
+      <div class="clock-box">
+        <div id="rallyDisplay">Rally 0 · Best 0</div>
+        <div id="phaseDisplay" class="phase">SERVING (P1)</div>
+      </div>
+      <div class="team p2">
+        <strong id="scoreP2">0</strong>
+        <span>P2 (Gold)</span>
+        <span class="dot p2"></span>
+      </div>
+    </section>
+
+    <section class="pitch-wrap">
+      <canvas id="tableCanvas" width="900" height="520" aria-label="2-player ping pong table"></canvas>
+    </section>
+
+    <section class="hud-grid">
+      <div class="card">
+        <h2>Controllers (Simultaneous)</h2>
+        <div class="pad-status">
+          <div class="pad-row"><span>P1 Controller (Slot 0)</span><code id="pad1Status">Disconnected (W/S + Space/Shift)</code></div>
+          <div class="pad-row"><span>P2 Controller (Slot 1)</span><code id="pad2Status">Disconnected (Up/Down + Enter/RShift)</code></div>
+        </div>
+        <p class="hint">Left Stick Y / D-Pad moves paddle, <strong>A/Cross</strong> smashes, <strong>B/RB</strong> adds topspin/backspin. First to 11 (win by 2) wins!</p>
+        <div class="btn-row">
+          <button id="btnReset" class="btn primary" type="button">Restart Match</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Mobile Touch Controls</h2>
+        <div class="touch-grid">
+          <div class="touch-pad">
+            <strong>P1 Touch</strong>
+            <div class="vpad">
+              <button class="btn small" data-touch="p1:up">▲ Up</button>
+              <button class="btn small" data-touch="p1:smash">Smash</button>
+              <button class="btn small" data-touch="p1:down">▼ Down</button>
+            </div>
+          </div>
+          <div class="touch-pad">
+            <strong>P2 Touch</strong>
+            <div class="vpad">
+              <button class="btn small" data-touch="p2:up">▲ Up</button>
+              <button class="btn small" data-touch="p2:smash">Smash</button>
+              <button class="btn small" data-touch="p2:down">▼ Down</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
